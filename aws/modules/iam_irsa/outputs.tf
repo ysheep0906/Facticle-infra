@@ -7,3 +7,8 @@ output "backend_irsa_role_arn" {
   description = "Backend IRSA role ARN"
   value       = aws_iam_role.backend_irsa_role.arn
 }
+
+output "crawler_irsa_role_arn" {
+  description = "Crawler IRSA role ARN"
+  value       = aws_iam_role.crawler_irsa_role.arn
+}

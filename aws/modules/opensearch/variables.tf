@@ -23,3 +23,8 @@ variable "backend_irsa_role_arn" {
   description = "The ARN of the IRSA role for backend access"
   type        = string
 }
+
+variable "crawler_irsa_role_arn" {
+  description = "The ARN of the IRSA role for crawler access"
+  type        = string
+}

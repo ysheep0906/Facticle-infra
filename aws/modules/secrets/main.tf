@@ -6,6 +6,10 @@ resource "random_password" "rds" {
 
 resource "aws_secretsmanager_secret" "rds" {
   name = "${var.project}/rds"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_secretsmanager_secret_version" "rds" {

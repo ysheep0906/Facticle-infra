@@ -4,6 +4,12 @@ variable "project" {
   default     = "facticle"
 }
 
+variable "aws_region" {
+  description = "AWS region"
+  type        = string
+  default     = "ap-northeast-2"
+}
+
 variable "aws_iam_openid_connect_provider_arn" {
   description = "The ARN of the EKS OIDC provider"
   type        = string

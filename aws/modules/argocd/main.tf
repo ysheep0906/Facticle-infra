@@ -49,3 +49,28 @@ YAML
     helm_release.argocd
   ]
 }
+
+resource "helm_release" "external_secrets" {
+  name       = "external-secrets"
+  repository = "https://charts.external-secrets.io"
+  chart      = "external-secrets"
+  version    = "0.10.5"
+
+  namespace  = "external-secrets"
+  create_namespace = true
+
+  wait    = true
+  timeout = 600
+
+  # 🔥 CRD 관련 핵심 옵션
+  set {
+    name  = "crds.create"
+    value = "true"
+  }
+
+  set {
+    name  = "crds.keep"
+    value = "true"
+  }
+}
+

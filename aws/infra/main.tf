@@ -67,6 +67,7 @@ module "opensearch" {
   node_group_security_group_id = module.eks.node_group_security_group_id
 
   backend_irsa_role_arn = module.iam_irsa.backend_irsa_role_arn
+  crawler_irsa_role_arn = module.iam_irsa.crawler_irsa_role_arn
 }
 
 ############################################

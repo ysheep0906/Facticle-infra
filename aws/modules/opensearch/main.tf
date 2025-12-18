@@ -39,7 +39,10 @@ data "aws_iam_policy_document" "opensearch_access" { #
 
     principals {
       type        = "AWS"
-      identifiers = [var.backend_irsa_role_arn]
+      identifiers = [
+        var.backend_irsa_role_arn,
+        var.crawler_irsa_role_arn
+      ]
     }
 
     actions = ["es:ESHttp*"]
